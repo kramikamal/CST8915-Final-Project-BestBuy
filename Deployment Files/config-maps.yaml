@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: azure-config
+data:
+  SERVICEBUS_HOSTNAME: "sb-bestbuy-31435.servicebus.windows.net" # Azure Service Bus namespace
+  SERVICEBUS_URI: "amqps://sb-bestbuy-31435.servicebus.windows.net"
+  COSMOS_ENDPOINT: "https://cosmos-bestbuy-3258.documents.azure.com:443/" # Azure Cosmos DB

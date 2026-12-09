@@ -2,3 +2,4 @@ secrets.yaml
 *secret*.yaml
 *.b64
 .env
+!secrets.example.yaml
