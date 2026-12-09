@@ -113,8 +113,8 @@ Overall, given all these points, it is clear that these services give a reliable
 | 10 | Wireless Game Controller | 43 | 25 | 3,439.57 |
 | | **Total** | | **81** | **125,356.90** |
 
-![Analytics result](./Images/analytics-table.png)
-![Analytics chart](./Images/analytics-chart.png)
+![Analytics result](./images/analytics-table.png)
+![Analytics chart](./images/analytics-chart.png)
 
 **Answer for the manager:**
 
@@ -134,7 +134,7 @@ Overall, given all these points, it is clear that these services give a reliable
 | Wireless Game Controller | 4 units, 319.96 | 4 units, 319.96 ✅ |
 | **Total** | **5 orders, 10 units, 3,479.90** | **5 orders, 10 units, 3,479.90** ✅ |
 
-![Proof 1](./Images/proof1.png)
+![Proof 1](./images/proof1.png)
 
 **Proof 2: Compare with Cosmos DB.** After the virtual customer created more orders, I compared the totals in Cosmos DB and in Azure Data Explorer.
 
@@ -143,7 +143,7 @@ Overall, given all these points, it is clear that these services give a reliable
 | Number of orders | 81 | 81 ✅ |
 | Total revenue | 125,356.90 | 125,356.90 ✅ |
 
-![Proof 2](./Images/proof2.png)
+![Proof 2](./images/proof2.png)
 
 **Proof 3: An updated order is not counted twice.** When the employee completed order `9951`, Cosmos DB sent a second version of it, so the `Orders` table had 6 rows for 5 orders. My query uses `arg_max(_ts, *) by orderId` to keep only the latest version, so the result stayed at **5 orders and 3,479.90**.
 
