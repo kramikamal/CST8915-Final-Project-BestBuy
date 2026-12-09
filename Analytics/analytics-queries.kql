@@ -1,0 +1,28 @@
+// Manager question: Which products bring Best Buy the most revenue?
+
+// Query 1: revenue by product
+let Products = datatable(productId:long, productName:string)
+[1,"14-inch Laptop", 2,"Noise-Cancelling Headphones", 3,"55-inch 4K Smart TV", 4,"128 GB Smartphone", 5,"10-inch Tablet",
+ 6,"Fitness Smartwatch", 7,"Wireless Earbuds", 8,"Portable Bluetooth Speaker", 9,"Wireless Game Controller", 10,"27-inch Monitor"];
+Orders
+| summarize arg_max(_ts, *) by orderId      // keep only the latest version of each order
+| mv-expand item = items                    // one row for each product in the order
+| extend productId = tolong(item.productId), quantity = tolong(item.quantity), price = todouble(item.price)
+| summarize unitsSold = sum(quantity), orders = dcount(orderId), revenue = round(sum(quantity * price), 2) by productId
+| join kind=leftouter Products on productId
+| project productName, unitsSold, orders, revenue
+| order by revenue desc
+// add this line to see the chart:
+// | render columnchart
+
+
+// Query 2: totals (used to compare with Cosmos DB)
+Orders
+| summarize arg_max(_ts, *) by orderId
+| mv-expand item = items
+| summarize orders = dcount(orderId), units = sum(tolong(item.quantity)), totalRevenue = round(sum(tolong(item.quantity) * todouble(item.price)), 2)
+
+
+// Cosmos DB queries used for the check (run in Cosmos DB Data Explorer):
+// SELECT VALUE COUNT(1) FROM c
+// SELECT VALUE SUM(i.quantity * i.price) FROM c JOIN i IN c.items

@@ -1,0 +1,10 @@
+// Run these commands one by one in Azure Data Explorer (database: bestbuy)
+
+// 1. Table for the orders that come from Cosmos DB
+.create table Orders (orderId:string, customerId:string, status:long, items:dynamic, _ts:long, orderTime:datetime)
+
+// 2. Mapping from the Cosmos DB JSON document to the table columns
+.create table Orders ingestion json mapping "OrdersMapping" '[{"column":"orderId","path":"$.orderId"},{"column":"customerId","path":"$.customerId"},{"column":"status","path":"$.status"},{"column":"items","path":"$.items"},{"column":"_ts","path":"$._ts"},{"column":"orderTime","path":"$._ts","transform":"DateTimeFromUnixSeconds"}]'
+
+// 3. New orders appear after about 30 seconds (default is 5 minutes)
+.alter table Orders policy ingestionbatching '{"MaximumBatchingTimeSpan":"00:00:30"}'
